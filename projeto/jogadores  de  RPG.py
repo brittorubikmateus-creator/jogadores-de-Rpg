@@ -16,15 +16,6 @@ jogadores_rpg = [
     {"usuario": "starlight", "senha": "hashed_pass_15", "personagem": "Astra", "classe": "Astrólogo", "nivel": 6}
  ]
 usuario,senha,personagem,classe,nivel = jogadores_rpg[0]
-#para usuarrio fazer a chack-in:
-while True:
-      logen=input('digite seu usuarrio:')
-      senhas=float(input('sua senha:'))
-      if usuario == logen and senhas == senha:
-         print('usuarrio ou senha está incorreda!!!')    
-      else:
-        print(f'seja bem-vindo {logen}!!!')   
-        break
 #o menu:      
 print('=' * 50,
     'as opiçãos são:',
@@ -33,28 +24,42 @@ print('=' * 50,
     '=' * 50,
     sep='\n'
     )
+#para usuarrio fazer a chack-in:
+def logen():
+    while True:
+      logen=input('digite seu usuarrio:')
+      senhas=float(input('sua senha:'))
+      if usuario == logen and senhas == senha:
+         print('usuarrio ou senha está incorreda!!!')    
+      else:
+        print(f'seja bem-vindo {logen}!!!')   
+        break
+
 ## cadastro 
 def cadastro():
     nome=input('digite um usuario:')
-    novo_senha= input('Digite a senha: ')
-    personagem = input('Nome do Personagem: ')
-    classe = input('Classe do Personagem: ')
-    nivel = input('Nível: ')
-    novo_jogador = {
+    novo_senha= input('Digite a senha:')
+    confirme=input('confirme sua senha:')
+    if novo_senha !=confirme:
+        print('digito corretamente!!!')
+    else:    
+     personagem = input('Nome do Personagem: ')
+     classe = input('Classe do Personagem: ')
+     novo_jogador = {
         "usuario": nome,
         "senha":novo_senha,
         "personagem": personagem,
         "classe": classe,
-        "nivel": nivel
-    }
+        }
      
     jogadores_rpg.append({novo_jogador["personagem"]})
     print("Cadastro realizado com sucesso!")
+    print(f'seja bem-vindo {personagem},vocé Começou Nevil 1,boa sorte!!!')
     return
 menu =float(input('Escolha uma opção:'))  
 if menu == 2:
     cadastro()
-elif menu== 1:
-    print(f'personagem:{personagem},classe{classe},nivel:{nivel}')
+elif menu == 1:
+    logen()
 else:
     print('Opção inválida! Tente novamente.')    
